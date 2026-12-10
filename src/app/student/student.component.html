@@ -49,7 +49,7 @@
 
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>Contact Number</mat-label>
-                            <input matInput type="text" placeholder="Enter contact number" name="contact" ngModel
+                            <input matInput type="tel" placeholder="Enter contact number" name="contact" ngModel
                                 required pattern="[0-9]{10}" #contact="ngModel" maxlength="10" minlength="10">
                             <mat-icon matSuffix>phone</mat-icon>
                             <mat-error *ngIf="contact.hasError('required')">Contact Number is
