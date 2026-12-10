@@ -24,11 +24,13 @@
 
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>Email</mat-label>
-                            <input matInput type="email" placeholder="Enter Email" name="email" ngModel required email
-                                #email="ngModel">
+                            <input matInput type="text" placeholder="Enter Email" name="email" ngModel required email
+                                #email="ngModel" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$">
                             <mat-icon matSuffix>email</mat-icon>
                             <mat-error *ngIf="email.hasError('required')">Email is Required</mat-error>
                             <mat-error *ngIf="email.hasError('email')">Please Enter Valid Email</mat-error>
+                            <mat-error *ngIf="email.hasError('pattern')"> Please Enter Valid
+                                Pattern</mat-error>
                         </mat-form-field>
 
 
@@ -50,8 +52,10 @@
                             <input matInput type="text" placeholder="Enter contact number" name="contact" ngModel
                                 required pattern="[0-9]{10}" #contact="ngModel">
                             <mat-icon matSuffix>phone</mat-icon>
-                            <mat-error *ngIf="contact.hasError('required')">Contact Number is Required</mat-error>
-                            <mat-error *ngIf="contact.hasError('pattern')">Enter a valid 10 digit number</mat-error>
+                            <mat-error *ngIf="contact.hasError('required')">Contact Number is
+                                Required</mat-error>
+                            <mat-error *ngIf="contact.hasError('pattern')">Enter a valid 10 digit
+                                number</mat-error>
                         </mat-form-field>
 
 
@@ -65,16 +69,24 @@
 
                         </mat-form-field>
 
-                        <div>
-                            <label class="d-block mb-2">Select Gender</label>
-                            <mat-radio-group name="gender" ngModel required #gender="ngModel">
-                                <mat-radio-button value="Male" class="mr-2">Male</mat-radio-button>
-                                <mat-radio-button value="Female" class="mr-2">Female</mat-radio-button>
-                                <mat-radio-button value="Other">Other</mat-radio-button>
-                            </mat-radio-group>
-                            <div class="text-danger" *ngIf="gender.invalid && gender.touched">Please Select Gender
-                            </div>
-                        </div>
+                        <!-- <mat-radio-group aria-label="Select an option"  name="gender" ngModel required #gender="ngModel">
+                            <mat-radio-button value="1">Option 1</mat-radio-button>
+                            <mat-radio-button value="2">Option 2</mat-radio-button>
+                            <mat-error *ngIf="gender.hasError('required')">Gender is Required</mat-error>
+
+                        </mat-radio-group> -->
+
+
+
+                        <mat-label>Select Gender</mat-label>
+                        <mat-radio-group name="gender" ngModel required #gender="ngModel" class="d-block mt-2">
+                            <mat-radio-button value="Male" class="mr-2">Male</mat-radio-button>
+                            <mat-radio-button value="Female" class="mr-2">Female</mat-radio-button>
+                            <mat-radio-button value="Other">Other</mat-radio-button>
+                        </mat-radio-group>
+                        <mat-error *ngIf="gender.hasError('required') &&(gender.touched||studentForm.submitted)">Gender
+                            is Required</mat-error>
+
                         <div class="w-100 mb-3">
                             <mat-checkbox ngModel name="isAgree" color="primary">Agree With Term &
                                 Condition</mat-checkbox>
