@@ -1,0 +1,89 @@
+<div class="container mt-5">
+    <h1 class="text-center">Student Form Using Template Driven Form</h1>
+    <div class="row">
+        <div class="col-md-7 offset-2">
+            <mat-card class="card">
+                <mat-card-header>
+                    <mat-card-title> Student Form</mat-card-title>
+                </mat-card-header>
+
+                <mat-card-content>
+                    <form #studentForm="ngForm" (ngSubmit)="onSubmit()">
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Student Name</mat-label>
+
+                            <input matInput type="text" placeholder="Enter student Name" name="studentName" ngModel
+                                #studentName="ngModel" required minlength="3">
+                            <mat-icon matSuffix>person</mat-icon>
+
+                            <mat-error *ngIf="studentName.hasError('required')">Student name is required</mat-error>
+                            <mat-error *ngIf="studentName.hasError('minlength')">Minimum 3 characters
+                                required</mat-error>
+                        </mat-form-field>
+
+
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Email</mat-label>
+                            <input matInput type="email" placeholder="Enter Email" name="email" ngModel required email
+                                #email="ngModel">
+                            <mat-icon matSuffix>email</mat-icon>
+                            <mat-error *ngIf="email.hasError('required')">Email is Required</mat-error>
+                            <mat-error *ngIf="email.hasError('email')">Please Enter Valid Email</mat-error>
+                        </mat-form-field>
+
+
+
+
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Enter your password</mat-label>
+                            <input matInput [type]="hide ? 'password' : 'text'" required ngModel password
+                                #password="ngModel" name="password">
+                            <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'"
+                                [attr.aria-pressed]="hide">
+                                <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                            </button>
+                            <mat-error *ngIf="password.hasError('required')">Please Enter Password</mat-error>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Contact Number</mat-label>
+                            <input matInput type="text" placeholder="Enter contact number" name="contact" ngModel
+                                required pattern="[0-9]{10}" #contact="ngModel">
+                            <mat-icon matSuffix>phone</mat-icon>
+                            <mat-error *ngIf="contact.hasError('required')">Contact Number is Required</mat-error>
+                            <mat-error *ngIf="contact.hasError('pattern')">Enter a valid 10 digit number</mat-error>
+                        </mat-form-field>
+
+
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Date Of Birth</mat-label>
+                            <input matInput [matDatepicker]="picker" placeholder="DD/MM/YYYY" name="DOB" ngModel
+                                required #DOB="ngModel">
+                            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                            <mat-datepicker #picker></mat-datepicker>
+                            <mat-error *ngIf="DOB.hasError('required')">Date Of Birth is Required</mat-error>
+
+                        </mat-form-field>
+
+                        <div>
+                            <label class="d-block mb-2">Select Gender</label>
+                            <mat-radio-group name="gender" ngModel required #gender="ngModel">
+                                <mat-radio-button value="Male" class="mr-2">Male</mat-radio-button>
+                                <mat-radio-button value="Female" class="mr-2">Female</mat-radio-button>
+                                <mat-radio-button value="Other">Other</mat-radio-button>
+                            </mat-radio-group>
+                            <div class="text-danger" *ngIf="gender.invalid && gender.touched">Please Select Gender
+                            </div>
+                        </div>
+                        <div class="w-100 mb-3">
+                            <mat-checkbox ngModel name="isAgree" color="primary">Agree With Term &
+                                Condition</mat-checkbox>
+                        </div>
+                        <button type="submit" mat-raised-button color="accent" class="btn btn-block">Submit
+                            Form</button>
+                    </form>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+</div>
